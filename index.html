@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dazzle Dental &amp; Cosmetic Studio | Chennai</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;color:#1a2332;background:#fff;overflow-x:hidden;}
+:root{
+  --navy:#0d1b2a;
+  --teal:#1a7a8a;
+  --teal-light:#e6f4f6;
+  --gold:#c8a96e;
+  --grey:#6b7a8d;
+  --border:#e0e8ec;
+}
+a{text-decoration:none;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:var(--navy);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 5%;height:60px;
+  box-shadow:0 2px 16px rgba(0,0,0,0.3);
+}
+.logo{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;font-weight:700;white-space:nowrap;}
+.logo span{color:var(--gold);}
+.desk-links{display:flex;gap:28px;list-style:none;}
+.desk-links a{color:rgba(255,255,255,0.8);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;}
+.desk-links a:hover{color:var(--gold);}
+.nav-book{background:var(--gold);color:var(--navy);padding:8px 20px;border-radius:3px;font-size:0.8rem;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+.hamburger span{display:block;width:23px;height:2px;background:#fff;border-radius:2px;}
+
+/* DRAWER */
+.drawer{display:none;position:fixed;top:60px;left:0;right:0;z-index:899;background:var(--navy);border-bottom:2px solid var(--gold);}
+.drawer.open{display:block;}
+.drawer a,.drawer .drawer-book{
+  display:block;width:100%;text-align:left;
+  color:rgba(255,255,255,0.9);font-size:0.95rem;
+  padding:14px 6%;border-bottom:1px solid rgba(255,255,255,0.07);
+  background:none;border-left:none;border-right:none;border-top:none;
+  font-family:'Inter',sans-serif;cursor:pointer;
+}
+.drawer .drawer-book{color:var(--gold);font-weight:600;}
+
+/* HERO */
+#hero{
+  background:linear-gradient(160deg,var(--navy) 0%,#133040 100%);
+  padding:90px 5% 60px;
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-badge{
+  display:inline-block;
+  background:rgba(200,169,110,0.15);border:1px solid rgba(200,169,110,0.4);
+  color:var(--gold);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:5px 14px;border-radius:20px;margin-bottom:20px;width:fit-content;
+}
+#hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.8rem);
+  color:#fff;line-height:1.2;margin-bottom:18px;font-weight:700;
+}
+#hero h1 em{color:var(--gold);font-style:normal;}
+#hero p{color:rgba(255,255,255,0.7);font-size:1rem;line-height:1.75;max-width:520px;margin-bottom:32px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:var(--navy);padding:13px 26px;border-radius:3px;font-size:0.9rem;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;display:inline-block;}
+.btn-outline-w{border:1.5px solid rgba(255,255,255,0.35);color:#fff;padding:13px 26px;border-radius:3px;font-size:0.9rem;display:inline-block;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:48px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.12);}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--gold);font-weight:700;}
+.stat-l{color:rgba(255,255,255,0.5);font-size:0.78rem;margin-top:2px;}
+.hero-circle{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,rgba(26,122,138,0.22) 0%,transparent 70%);pointer-events:none;}
+
+/* SECTIONS */
+section{padding:64px 5%;}
+.sec-tag{color:var(--teal);font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:10px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.3rem);color:var(--navy);line-height:1.25;font-weight:700;}
+.sec-sub{color:var(--grey);font-size:0.94rem;line-height:1.7;max-width:500px;margin-top:10px;}
+.sec-head{margin-bottom:40px;}
+
+/* SERVICES */
+#services{background:#f7fafb;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.svc-card{background:#fff;border-radius:8px;padding:22px 20px;border:1px solid var(--border);}
+.svc-icon{font-size:1.7rem;margin-bottom:10px;}
+.svc-card h3{font-size:0.97rem;font-weight:600;color:var(--navy);margin-bottom:5px;}
+.svc-card p{font-size:0.83rem;color:var(--grey);line-height:1.6;}
+.svc-tag{display:inline-block;margin-top:10px;background:var(--teal-light);color:var(--teal);font-size:0.69rem;font-weight:600;letter-spacing:0.05em;padding:3px 10px;border-radius:20px;}
+
+/* WHY */
+#why{background:#fff;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.why-list{list-style:none;margin-top:22px;}
+.why-item{display:flex;gap:13px;margin-bottom:22px;}
+.why-check{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.78rem;flex-shrink:0;margin-top:2px;}
+.why-item h4{font-size:0.93rem;font-weight:600;color:var(--navy);}
+.why-item p{font-size:0.83rem;color:var(--grey);line-height:1.6;margin-top:3px;}
+.info-box{background:var(--navy);border-radius:10px;padding:32px 28px;color:#fff;}
+.info-box h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:10px;}
+.info-box .info-desc{color:rgba(255,255,255,0.68);font-size:0.88rem;line-height:1.65;margin-bottom:18px;}
+.info-row-item{display:flex;gap:11px;align-items:flex-start;margin-bottom:12px;font-size:0.86rem;color:rgba(255,255,255,0.82);}
+.info-row-item .ico{font-size:0.95rem;flex-shrink:0;margin-top:1px;}
+.info-row-item a{color:var(--gold);}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--navy);}
+#testimonials .sec-tag{color:var(--gold);}
+#testimonials .sec-title{color:#fff;}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.testi-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:22px 20px;}
+.stars{color:var(--gold);font-size:0.88rem;letter-spacing:3px;margin-bottom:10px;}
+.testi-card p{color:rgba(255,255,255,0.75);font-size:0.86rem;line-height:1.65;}
+.testi-author{margin-top:12px;color:var(--gold);font-size:0.76rem;font-weight:600;}
+
+/* CONTACT */
+#contact{background:linear-gradient(135deg,var(--teal) 0%,#0f5f6f 100%);text-align:center;}
+#contact .sec-tag{color:rgba(255,255,255,0.72);}
+#contact .sec-title{color:#fff;}
+#contact .sec-sub{color:rgba(255,255,255,0.72);margin:10px auto 32px;}
+.contact-cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:28px;}
+.contact-card{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:20px 22px;min-width:190px;text-align:center;}
+.contact-card .cico{font-size:1.5rem;margin-bottom:7px;}
+.contact-card h4{color:#fff;font-size:0.88rem;font-weight:600;margin-bottom:4px;}
+.contact-card p{color:rgba(255,255,255,0.73);font-size:0.82rem;}
+.contact-card a{color:var(--gold);}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,0.5);padding:28px 5%;text-align:center;border-top:1px solid rgba(200,169,110,0.18);}
+.f-logo{font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff;margin-bottom:7px;font-weight:700;}
+.f-logo span{color:var(--gold);}
+footer p{font-size:0.78rem;margin-bottom:3px;}
+footer a{color:var(--gold);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:500px;max-height:92vh;overflow-y:auto;padding:30px 26px;position:relative;}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#aaa;line-height:1;}
+.modal-close:hover{color:#333;}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--navy);margin-bottom:5px;}
+.modal .msub{color:var(--grey);font-size:0.83rem;margin-bottom:22px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fg{margin-bottom:13px;}
+.fg label{display:block;font-size:0.72rem;font-weight:600;color:var(--grey);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:5px;font-family:'Inter',sans-serif;font-size:0.88rem;color:var(--navy);background:#fafafa;outline:none;transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal);background:#fff;}
+.fg textarea{resize:vertical;min-height:75px;}
+.btn-submit{width:100%;padding:13px;margin-top:4px;background:var(--navy);color:#fff;border:none;border-radius:5px;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;}
+.btn-submit:hover{background:var(--teal);}
+.success-box{display:none;text-align:center;padding:24px 12px;}
+.success-box .tick{font-size:3rem;margin-bottom:10px;}
+.success-box h3{color:var(--navy);font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:8px;}
+.success-box p{color:var(--grey);font-size:0.86rem;line-height:1.6;}
+.success-box .btn-gold{margin-top:20px;width:100%;display:block;text-align:center;padding:12px;}
+
+.admin-panel{display:none;background:#fff;border:1px solid var(--border);border-radius:10px;padding:28px 30px;margin:30px 5%;max-width:1100px;}
+.admin-panel.open{display:block;}
+.admin-panel h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--navy);margin-bottom:10px;}
+.admin-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px;}
+.admin-actions button{background:var(--gold);color:var(--navy);border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600;font-family:'Inter',sans-serif;}
+.admin-actions .sec-tag{font-size:0.72rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);}
+.admin-status{color:var(--grey);font-size:0.9rem;margin-bottom:16px;}
+.admin-table{width:100%;border-collapse:collapse;font-size:0.86rem;}
+.admin-table th,.admin-table td{padding:12px 14px;border:1px solid var(--border);vertical-align:top;text-align:left;}
+.admin-table th{background:#f7fafb;color:var(--navy);font-weight:700;}
+.admin-table td{color:var(--grey);}
+.admin-empty{color:var(--grey);padding:14px 0;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .desk-links,.nav-book{display:none;}
+  .hamburger{display:flex;}
+
+  #hero{padding:80px 5% 48px;min-height:auto;}
+  #hero h1{font-size:1.9rem;}
+  .hero-circle{display:none;}
+  .hero-stats{gap:18px;margin-top:30px;padding-top:22px;}
+  .stat-n{font-size:1.5rem;}
+
+  section{padding:44px 5%;}
+
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;gap:24px;}
+  .testi-grid{grid-template-columns:1fr;}
+  .frow{grid-template-columns:1fr;}
+  .contact-cards{flex-direction:column;align-items:center;}
+  .contact-card{width:100%;max-width:320px;}
+}
+@media(max-width:400px){
+  .services-grid{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;}
+  .btn-gold,.btn-outline-w{width:100%;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Dazzle <span>✦</span> Dental</div>
+  <ul class="desk-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-book" onclick="openModal()">Book Appointment</button>
+  <button class="hamburger" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer" id="drawer">
+  <a href="#services" onclick="closeDrawer()">🦷 Services</a>
+  <a href="#why" onclick="closeDrawer()">⭐ About Us</a>
+  <a href="#testimonials" onclick="closeDrawer()">💬 Reviews</a>
+  <a href="#contact" onclick="closeDrawer()">📍 Contact</a>
+  <button class="drawer-book" onclick="closeDrawer();openModal()">📅 Book Appointment</button>
+  <a href="tel:+919442645111" onclick="closeDrawer()">📞 Call: 094426 45111</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-circle"></div>
+  <div class="hero-badge">✦ Chennai's Trusted Dental Studio</div>
+  <h1>Your Smile,<br/><em>Perfected</em><br/>by Experts</h1>
+  <p>Advanced, painless &amp; affordable dental and cosmetic care for all ages — in Melakottaiyur, Chennai.</p>
+  <div class="hero-btns">
+    <button class="btn-gold" onclick="openModal()">Book Appointment →</button>
+    <a href="#services" class="btn-outline-w">Our Services</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-n">5.0 ★</div><div class="stat-l">Google Rating</div></div>
+    <div><div class="stat-n">83+</div><div class="stat-l">Patient Reviews</div></div>
+    <div><div class="stat-n">500+</div><div class="stat-l">Smiles Transformed</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-head">
+    <div class="sec-tag">What We Offer</div>
+    <h2 class="sec-title">Dental &amp; Cosmetic Services</h2>
+    <p class="sec-sub">From routine care to full smile makeovers — precise, compassionate treatment for every patient.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card"><div class="svc-icon">🦷</div><h3>Root Canal Treatment</h3><p>Pain-free RCT using modern rotary systems. Save your natural tooth comfortably.</p><span class="svc-tag">Dental</span></div>
+    <div class="svc-card"><div class="svc-icon">🔩</div><h3>Dental Implants</h3><p>Permanent, natural-looking tooth replacements that restore full function.</p><span class="svc-tag">Dental</span></div>
+    <div class="svc-card"><div class="svc-icon">✨</div><h3>Teeth Whitening</h3><p>Professional-grade whitening for a noticeably brighter smile in one session.</p><span class="svc-tag">Cosmetic</span></div>
+    <div class="svc-card"><div class="svc-icon">👑</div><h3>Crowns &amp; Caps</h3><p>High-quality ceramic crowns that blend seamlessly with your natural teeth.</p><span class="svc-tag">Dental</span></div>
+    <div class="svc-card"><div class="svc-icon">💎</div><h3>Smile Designing</h3><p>Custom smile makeovers combining veneers, whitening, and contouring.</p><span class="svc-tag">Cosmetic</span></div>
+    <div class="svc-card"><div class="svc-icon">🎯</div><h3>Braces &amp; Aligners</h3><p>Metal, ceramic, and clear aligner options to straighten teeth discreetly.</p><span class="svc-tag">Orthodontics</span></div>
+    <div class="svc-card"><div class="svc-icon">🩺</div><h3>Gum Treatment</h3><p>Scaling, polishing, and periodontal therapy for healthy gums.</p><span class="svc-tag">Dental</span></div>
+    <div class="svc-card"><div class="svc-icon">🌟</div><h3>Laser Skin Rejuvenation</h3><p>Advanced laser for brightening, acne scars &amp; pigmentation treatment.</p><span class="svc-tag">Aesthetics</span></div>
+    <div class="svc-card"><div class="svc-icon">💆</div><h3>Facial Aesthetics</h3><p>Botox, fillers, and non-surgical treatments for a youthful look.</p><span class="svc-tag">Aesthetics</span></div>
+    <div class="svc-card"><div class="svc-icon">🌱</div><h3>Hair Restoration</h3><p>PRP therapy and advanced treatments for thinning and hair loss.</p><span class="svc-tag">Aesthetics</span></div>
+    <div class="svc-card"><div class="svc-icon">🍼</div><h3>Paediatric Dentistry</h3><p>Gentle, child-friendly dental care in a warm, welcoming environment.</p><span class="svc-tag">Dental</span></div>
+    <div class="svc-card"><div class="svc-icon">🔍</div><h3>Dental Consultation</h3><p>Thorough examination and a personalised treatment plan just for you.</p><span class="svc-tag">General</span></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="sec-tag">Why Choose Us</div>
+      <h2 class="sec-title">Chennai's Gold Standard in Dental Care</h2>
+      <p class="sec-sub">Clinical excellence combined with genuine compassion.</p>
+      <ul class="why-list">
+        <li class="why-item"><div class="why-check">✓</div><div><h4>Modern Technology</h4><p>Digital X-rays, rotary RCT, laser — the latest for your comfort and safety.</p></div></li>
+        <li class="why-item"><div class="why-check">✓</div><div><h4>Painless Procedures</h4><p>Advanced anaesthesia means most treatments are completely comfortable.</p></div></li>
+        <li class="why-item"><div class="why-check">✓</div><div><h4>Affordable Pricing</h4><p>Transparent, fair pricing with no hidden costs. Quality care for everyone.</p></div></li>
+        <li class="why-item"><div class="why-check">✓</div><div><h4>All Age Groups</h4><p>From toddlers to seniors — personalised, gentle care for every patient.</p></div></li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>Find Us</h3>
+      <p class="info-desc">Easily accessible from Mambakkam, Vengadamangalam, Kelambakkam &amp; nearby areas.</p>
+      <div class="info-row-item"><span class="ico">📍</span><span>First Floor, 76A/2, Kelambakkam–Vandalur Rd, Melakottaiyur, Chennai – 600127</span></div>
+      <div class="info-row-item"><span class="ico">📞</span><span><a href="tel:+919442645111">094426 45111</a></span></div>
+      <div class="info-row-item"><span class="ico">🕘</span><span>Mon – Sat: 9:30 AM – 8:00 PM</span></div>
+      <div class="info-row-item"><span class="ico">⭐</span><span>5.0 Rating · 83 Google Reviews</span></div>
+      <br/>
+      <button class="btn-gold" style="width:100%;margin-top:4px;" onclick="openModal()">Book Your Visit →</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="sec-head">
+    <div class="sec-tag">Patient Reviews</div>
+    <h2 class="sec-title">What Our Patients Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card"><div class="stars">★★★★★</div><p>"Using modern equipment for the treatment was a great experience. Staff were professional and made me feel completely at ease."</p><div class="testi-author">— Verified Google Review</div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p>"Efficient, caring, and top-quality service. I had a root canal and was genuinely surprised at how painless and quick it was!"</p><div class="testi-author">— Verified Google Review</div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p>"Clean clinic, knowledgeable doctor, very reasonable fees. Best dental clinic in this area — highly recommend to everyone!"</p><div class="testi-author">— Verified Google Review</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-tag">Ready to Visit?</div>
+  <h2 class="sec-title">Get in Touch</h2>
+  <p class="sec-sub">Book online or call us directly — we're always here to help.</p>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="cico">📅</div>
+      <h4>Book Online</h4>
+      <p style="margin-top:8px;"><button onclick="openModal()" style="background:var(--gold);color:var(--navy);border:none;padding:8px 18px;border-radius:3px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;">Book Now</button></p>
+    </div>
+    <div class="contact-card">
+      <div class="cico">📞</div>
+      <h4>Call Us</h4>
+      <p><a href="tel:+919442645111">094426 45111</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="cico">📍</div>
+      <h4>Location</h4>
+      <p>Melakottaiyur, Chennai – 600127</p>
+    </div>
+    <div class="contact-card">
+      <div class="cico">🕘</div>
+      <h4>Clinic Hours</h4>
+      <p>Mon – Sat: 9:30 AM – 8 PM</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Dazzle <span>✦</span> Dental &amp; Cosmetic Studio</div>
+  <p>First Floor, 76A/2, Kelambakkam–Vandalur Rd, Melakottaiyur, Chennai – 600127</p>
+  <p>📞 <a href="tel:+919442645111">094426 45111</a></p>
+  <p style="margin-top:14px;font-size:0.72rem;opacity:0.4;">© 2025 Dazzle Dental &amp; Cosmetic Studio. All rights reserved.</p>
+  <button class="btn-gold" style="margin-top:16px;" onclick="toggleAdmin()">View Saved Bookings</button>
+</footer>
+
+<section class="admin-panel" id="admin-panel">
+  <div class="admin-actions">
+    <div class="sec-tag">Admin</div>
+    <button onclick="loadAppointments()">Refresh Bookings</button>
+  </div>
+  <h3>Saved Appointment Requests</h3>
+  <div class="admin-status" id="admin-status">Click refresh to load saved bookings from the server.</div>
+  <div id="admin-list"><div class="admin-empty">No bookings loaded yet.</div></div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modal" onclick="overlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- FORM VIEW -->
+    <div id="modal-form">
+      <h2>Book an Appointment</h2>
+      <p class="msub">Fill in your details — we'll call to confirm your slot within a few hours.</p>
+      <div class="frow">
+        <div class="fg"><label>First Name *</label><input type="text" id="fname" placeholder="First name"/></div>
+        <div class="fg"><label>Last Name</label><input type="text" id="lname" placeholder="Last name"/></div>
+      </div>
+      <div class="fg"><label>Phone Number *</label><input type="tel" id="phone" placeholder="+91 XXXXX XXXXX"/></div>
+      <div class="fg"><label>Email Address</label><input type="email" id="email" placeholder="your@email.com (optional)"/></div>
+      <div class="fg">
+        <label>Service Required *</label>
+        <select id="service">
+          <option value="">— Select a service —</option>
+          <option>Root Canal Treatment</option>
+          <option>Dental Implants</option>
+          <option>Teeth Whitening</option>
+          <option>Crowns &amp; Caps</option>
+          <option>Smile Designing</option>
+          <option>Braces &amp; Aligners</option>
+          <option>Gum Treatment</option>
+          <option>Laser Skin Rejuvenation</option>
+          <option>Facial Aesthetics</option>
+          <option>Hair Restoration</option>
+          <option>Paediatric Dentistry</option>
+          <option>General Consultation</option>
+        </select>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Preferred Date *</label><input type="date" id="appt-date"/></div>
+        <div class="fg">
+          <label>Preferred Time</label>
+          <select id="appt-time">
+            <option value="">— Any time —</option>
+            <option>9:30 AM</option><option>10:30 AM</option><option>11:30 AM</option>
+            <option>12:30 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+            <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>Notes / Concerns</label><textarea id="notes" placeholder="Describe your concern (optional)"></textarea></div>
+      <button class="btn-submit" onclick="submitForm()">Confirm Appointment →</button>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div class="success-box" id="modal-success">
+      <div class="tick">✅</div>
+      <h3>Appointment Requested!</h3>
+      <p>Thank you! We've received your booking.<br/>Our team will call <strong id="confirm-phone"></strong> to confirm your slot.</p>
+      <button class="btn-gold" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3000' : window.location.origin;
+  function getApiUrl(path){ return API_BASE + path; }
+
+  // Set min date to today
+  document.getElementById('appt-date').min = new Date().toISOString().split('T')[0];
+
+  // Modal controls
+  function openModal(){
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeModal(){
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow='';
+    setTimeout(function(){
+      document.getElementById('modal-form').style.display='block';
+      document.getElementById('modal-success').style.display='none';
+    },300);
+  }
+  function overlayClick(e){
+    if(e.target===document.getElementById('modal')) closeModal();
+  }
+
+  // Drawer
+  function toggleDrawer(){
+    document.getElementById('drawer').classList.toggle('open');
+  }
+  function closeDrawer(){
+    document.getElementById('drawer').classList.remove('open');
+  }
+
+  // Form submit
+  function submitForm(){
+    var fname = document.getElementById('fname').value.trim();
+    var lname = document.getElementById('lname').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var service = document.getElementById('service').value;
+    var date = document.getElementById('appt-date').value;
+    var time = document.getElementById('appt-time').value;
+    var notes = document.getElementById('notes').value.trim();
+
+    if(!fname){ alert('Please enter your name.'); return; }
+    if(!phone){ alert('Please enter your phone number.'); return; }
+    if(!service){ alert('Please select a service.'); return; }
+    if(!date){ alert('Please select a preferred date.'); return; }
+
+    var appointment = {
+      firstName: fname,
+      lastName: lname,
+      phone: phone,
+      email: email,
+      service: service,
+      preferredDate: date,
+      preferredTime: time || 'Any',
+      notes: notes
+    };
+
+    fetch(getApiUrl('/api/appointments'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(appointment)
+    })
+    .then(function(response){
+      if(!response.ok){ throw new Error('Server error'); }
+      return response.json();
+    })
+    .then(function(){
+      document.getElementById('confirm-phone').textContent = phone;
+      document.getElementById('modal-form').style.display='none';
+      document.getElementById('modal-success').style.display='block';
+    })
+    .catch(function(error){
+      console.error('Appointment save failed:', error);
+      alert('Unable to save appointment to the server. Make sure the backend is running and try again.');
+    });
+  }
+
+  function toggleAdmin(){
+    var panel = document.getElementById('admin-panel');
+    panel.classList.toggle('open');
+    if(panel.classList.contains('open')){
+      loadAppointments();
+      window.scrollTo({ top: panel.offsetTop - 80, behavior: 'smooth' });
+    }
+  }
+
+  function loadAppointments(){
+    var status = document.getElementById('admin-status');
+    var list = document.getElementById('admin-list');
+    status.textContent = 'Loading saved bookings...';
+    list.innerHTML = '';
+
+    fetch(getApiUrl('/api/appointments'))
+      .then(function(response){
+        if(!response.ok){ throw new Error('Failed to load appointments'); }
+        return response.json();
+      })
+      .then(function(appointments){
+        if(!appointments || !appointments.length){
+          status.textContent = 'No appointments found yet.';
+          list.innerHTML = '<div class="admin-empty">No saved bookings found.</div>';
+          return;
+        }
+
+        status.textContent = appointments.length + ' appointment(s) saved.';
+        var rows = appointments.map(function(appt){
+          return '<tr>' +
+            '<td>' + appt.requestedAt + '</td>' +
+            '<td>' + (appt.firstName || '') + ' ' + (appt.lastName || '') + '</td>' +
+            '<td>' + (appt.phone || '') + '</td>' +
+            '<td>' + (appt.email || '') + '</td>' +
+            '<td>' + (appt.service || '') + '</td>' +
+            '<td>' + (appt.preferredDate || '') + ' ' + (appt.preferredTime || '') + '</td>' +
+            '<td>' + (appt.notes || '') + '</td>' +
+          '</tr>';
+        }).join('');
+
+        list.innerHTML = '<table class="admin-table"><thead><tr>' +
+          '<th>Requested At</th><th>Name</th><th>Phone</th><th>Email</th><th>Service</th><th>Preferred Slot</th><th>Notes</th>' +
+          '</tr></thead><tbody>' + rows + '</tbody></table>';
+      })
+      .catch(function(error){
+        console.error('Failed to load appointments:', error);
+        status.textContent = 'Unable to load appointments. Make sure the backend is running.';
+        list.innerHTML = '<div class="admin-empty">Could not load saved bookings.</div>';
+      });
+  }
+</script>
+</body>
+</html>
