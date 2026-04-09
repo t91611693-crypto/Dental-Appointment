@@ -1,10 +1,10 @@
 [
   {
     "id": "appt-1775759907655",
-    "firstName": "Arvin",
-    "lastName": "Liko",
-    "phone": "7075632347",
-    "email": "arvin0204liko@gmail.com",
+    "firstName": "Mahesh",
+    "lastName": "Nikil",
+    "phone": "7034343423",
+    "email": "test123@gmail.com",
     "service": "General Consultation",
     "preferredDate": "2026-05-07",
     "preferredTime": "5:00 PM",
@@ -13,9 +13,9 @@
   },
   {
     "id": "appt-1775760365614",
-    "firstName": "Allan",
-    "lastName": "Roy",
-    "phone": "7075632347",
+    "firstName": "James",
+    "lastName": "Calvin",
+    "phone": "7023434221",
     "email": "asdnljsn@gmail.com",
     "service": "Paediatric Dentistry",
     "preferredDate": "2026-05-08",
